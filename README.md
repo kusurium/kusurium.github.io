@@ -1,5 +1,5 @@
 <p align="center">໒꒰ ✙ ꒱১</p>
-<h1 align="center">kris <sup>ou</sup> isa</h1>
+<h1 align="center">Mabel <sup>ou</sup> Bel</h1>
 <p align="center">she/her　།†　9teen</p>
 
 <p align="center">
