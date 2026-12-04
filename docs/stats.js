@@ -302,7 +302,7 @@ async function loadStats() {
   const status = document.getElementById('status');
   status.textContent = 'Loading counts from GitHub…';
   try {
-    const response = await fetch('https://api.github.com/users/audiodistorting-sys');
+    const response = await fetch('https://api.github.com/users/kusurium');
     if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
     const profile = await response.json();
     for (const field of ['public_repos', 'followers', 'following']) {
