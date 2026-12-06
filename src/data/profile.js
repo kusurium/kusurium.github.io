@@ -11,12 +11,12 @@ export const siteName = 'Vanilla';
 export const siteWordmark = '✧⊹˚🍨🍮✃⎧ᝰᥲꪀɪ፝֟ɪℓ𑄝੭⎭✔🍦🍰˚⊹✧';
 
 export const profile = {
-  name: 'Mabel ou Bel', display: 'Mabel', greetingName: 'Mabel', alias: 'Kusurium', role: 'Artist / Programmer',
-  intro: 'I’m Mabel (Bel works too), the artist and programmer behind Kusurium. I make things for the web, get attached to fictional characters, and like my sandbox games just a little chaotic.',
+  name: 'Mabel ou Bel', display: 'Mabel', greetingName: 'Mabel', alias: 'vanilla-phu', role: 'Artist / Programmer',
+  intro: 'I’m Mabel (Bel works too), the artist and programmer behind this little café. I make things for the web, get attached to fictional characters, and like my sandbox games just a little chaotic.',
   quote: 'Welcome to my little corner of the internet!', portrait, divider,
   status: { mood: '', listening: '', playing: '' },
-  links: { GitHub: 'https://github.com/kusurium', TikTok: 'https://www.tiktok.com/@kusurium', Roblox: 'https://www.roblox.com/users/9222110516/profile', Instagram: 'https://www.instagram.com/kusurium/' },
-  repository: 'https://github.com/kusurium/kusurium.github.io',
+  links: { GitHub: 'https://github.com/vanilla-phu', TikTok: 'https://www.tiktok.com/@kusurium', Roblox: 'https://www.roblox.com/users/9222110516/profile', Instagram: 'https://www.instagram.com/kusurium/' },
+  repository: 'https://github.com/vanilla-phu/vanilla-phu.github.io',
 };
 export const groups = [
   ['The Front Room', [['home','Home','⌂'],['about','About Me','♡'],['personality','Personality','✿'],['interests','My Interests','✦']]],
@@ -102,7 +102,7 @@ export const journal = [
   ['Future idea','Idea shelf','Small things to try next','Possible next additions: a new sketch, another set of Unicode labels, or a seasonal menu. This is an idea list, not a record of personal milestones.'],
 ];
 export const facts = [
-  'Kusurium is an aesthetic identity, not just a username.',
+  'Vanilla’s café brings my art and programming together in one place.',
   'I like Unicode decorations that still look like actual letters.',
   'My game shelf has both creative sandboxes and wobbly multiplayer chaos.',
   'Fluffy hair, good linework, and expressive faces are things I look for in art.',

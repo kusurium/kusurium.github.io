@@ -1,4 +1,4 @@
-name: Deploy Kusurium Café
+name: Deploy Vanilla
 on:
   push:
     branches: [main]

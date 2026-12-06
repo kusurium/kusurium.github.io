@@ -1,6 +1,6 @@
-# Kusurium Café ♡
+# Vanilla ♡
 
-A Nekopara-inspired personal web café for Mabel ou Bel / Kusurium. The site is built with React, Vite, and CSS. Its 22 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
+A Nekopara-inspired personal web café for Mabel ou Bel, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). The site is built with React, Vite, and CSS. Its 22 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
 
 ## Develop and build
 
@@ -17,11 +17,7 @@ Vite emits `dist/`. Chapter links use URL hashes, so deep links work without ser
 
 ## GitHub Pages deployment
 
-The existing repository is `kusurium/kusurium.github.io`. Its previous Pages source was `main` → `/docs`. The replacement uses `.github/workflows/pages.yml` instead.
-
-1. When ready to make the replacement public, merge the redesign into `main` and set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Coordinate these steps so the old `/docs` source isn’t left pointing at a missing folder.
-2. If the push did not deploy after changing the source, run **Deploy Kusurium Café** from the Actions tab on `main`.
-3. Confirm the workflow's deployment URL, homepage, and a deep link such as `/#gallery`.
+The `vanilla-phu/vanilla-phu.github.io` repository publishes from GitHub Actions. Pushes to `main` run `.github/workflows/pages.yml`; you can also run **Deploy Vanilla** manually from the Actions tab.
 
 The workflow builds the static artifact from the lockfile; it needs no API keys. For rollback, restore the original site commit on a branch and point Pages back at that branch’s `/docs`, or revert the redesign and restore the original Pages setting.
 
