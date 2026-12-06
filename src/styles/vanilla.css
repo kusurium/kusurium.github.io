@@ -15,6 +15,10 @@ body {
 
 .cafe-frame { border-color: #dfa6c2; }
 .masthead { background: linear-gradient(#f6fcff, #e9f6ff); }
+.brand { min-width: 0; white-space: normal; }
+.brand-stamp { flex-shrink: 0; }
+.site-wordmark { font-family: system-ui, sans-serif; overflow-wrap: anywhere; }
+.brand .site-wordmark { font-size: clamp(.82rem, 1.8vw, 1.17rem); line-height: 1.35; }
 .awning { background: repeating-linear-gradient(90deg, #bde0f6 0 24px, #eaf7ff 24px 48px); }
 .directory { background: repeating-linear-gradient(135deg, #ffffff52 0 6px, transparent 6px 12px), #edf7ff; }
 .nav-group:nth-child(2n) > p { color: #5d4c82; }
@@ -33,7 +37,7 @@ body {
 .home-hero::before { border-color: #fff; }
 .home-hero .hero-copy { padding: 0; }
 .home-hero .hero-intro { color: #54435d; font-size: clamp(.9rem, 2.2vw, 1.3rem); }
-.home-hero h1 { color: #463959; font-size: clamp(2.15rem, 5.3vw, 4.7rem); text-wrap: balance; }
+.home-hero h1.site-wordmark { color: #463959; font: 700 clamp(1.2rem, 2.7vw, 2.4rem)/1.35 system-ui, sans-serif; letter-spacing: normal; }
 .home-hero .issue { color: #634568; margin-bottom: .6rem; }
 .home-hero .japanese { color: #724365; margin-top: .6rem; }
 .vanilla-portrait { position: relative; width: 100%; max-width: 216px; justify-self: center; transform: rotate(-3deg); }
@@ -85,7 +89,7 @@ body {
 
 @media (max-width: 620px) {
   .home-hero { grid-template-columns: minmax(76px, .75fr) minmax(0, 1.35fr); text-align: left; min-height: 0; }
-  .home-hero h1 { font-size: clamp(1.7rem, 6.5vw, 3rem); }
+  .home-hero h1.site-wordmark { font-size: clamp(.96rem, 3.3vw, 1.35rem); }
   .vanilla-sticker { display: none; }
   .welcome-note { border-radius: 12px 12px 0 0; }
   .jump { border-radius: 0 0 12px 12px; }

@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ChapterSearch,Icon} from './components/ui';
-import {profile,groups,pages,characters,games,gallery,projects,menu,facts} from './data/profile';
+import {profile,groups,pages,characters,games,gallery,projects,menu,facts,siteName,siteWordmark} from './data/profile';
 import {Home} from './sections/Home';
 import {Anime,Gaming,Favorites,Gallery} from './sections/Archives';
 import {About,Personality,Interests,Tech,Art,Collections,Projects,Journal,Friends,Credits} from './sections/Editorial';
@@ -35,7 +35,7 @@ function App(){
     return () => window.clearTimeout(timeout);
   }, [id]);
   useEffect(() => {
-    document.title = id === 'home' ? 'Kusurium Café ♡ Mabel’s little corner' : `${page.title} ♡ Kusurium Café`;
+    document.title = id === 'home' ? siteWordmark : `${page.title} · ${siteWordmark}`;
     if (loading) return;
     window.scrollTo({top: 0, behavior: 'instant'});
     if (first.current) first.current = false;
@@ -48,7 +48,7 @@ function App(){
       <div className="top-caption"><span>୨୧ &nbsp; VANILLA, HONEY & LITTLE DELIGHTS</span><span lang="ja">小さなインターネット喫茶 &nbsp; ♡</span></div>
       <div className="cafe-frame">
         <header className="masthead">
-          <a className="brand" href="#home" aria-label="Kusurium Café home"><span className="brand-stamp" aria-hidden="true">♡</span><span>Kusurium<span className="brand-cafe"> Café</span><small>MABEL’S LITTLE WEB CAFÉ</small></span></a>
+          <a className="brand" href="#home" aria-label={`${siteName} home`}><span className="brand-stamp" aria-hidden="true">♡</span><span><span className="site-wordmark" aria-hidden="true">{siteWordmark}</span><small>MABEL’S LITTLE WEB CAFÉ</small></span></a>
           <nav className="top-nav" aria-label="Featured chapters">
             {topLinks.map(([key,title,icon,color]) => <a key={key} className={color} aria-current={key===id?'page':undefined} href={`#${key}`}><Icon>{icon}</Icon>{title}</a>)}
           </nav>
@@ -68,7 +68,7 @@ function App(){
             <div className="directory-foot" aria-hidden="true">ฅ^•ﻌ•^ฅ <small>COME BACK SOON</small></div>
           </aside>
           <main id="content" tabIndex={-1} ref={main} className={`chapter chapter-${id}`}>
-            <div className="crumb"><span><Icon>⌂</Icon> Kusurium Café <Icon>›</Icon> {page.title}</span><span>{String(i+1).padStart(2,'0')} / {pages.length}</span></div>
+            <div className="crumb"><span><Icon>⌂</Icon> {siteName} <Icon>›</Icon> {page.title}</span><span>{String(i+1).padStart(2,'0')} / {pages.length}</span></div>
             {loading ? <LoadingCard key={id} title={page.title}/> : <>
               <div key={id} className="chapter-body">
                 {id!=='home'&&<header className="chapter-title"><span className="chapter-glyph" aria-hidden="true">{page.icon}</span><div><p lang="ja">{intros[id][0]} <Icon>୨୧</Icon></p><h1 tabIndex={-1}>{page.title}</h1><div>{intros[id][1]}</div></div></header>}
@@ -82,7 +82,7 @@ function App(){
           </main>
         </div>
         <footer className="footer">
-          <div><strong>୨୧ Kusurium Café</strong><p>A little corner of the internet, decorated by hand.</p></div>
+          <div><strong aria-label={siteName}><span className="site-wordmark" aria-hidden="true">{siteWordmark}</span></strong><p>A little corner of the internet, decorated by hand.</p></div>
           <div><a href={profile.links.GitHub}>GitHub ↗</a><a href="#credits">Credits</a><button type="button" onClick={() => { window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); document.querySelector('.brand').focus({preventScroll:true}); }}>↑ Top</button></div>
         </footer>
       </div>

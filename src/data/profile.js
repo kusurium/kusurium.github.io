@@ -7,6 +7,9 @@ import shark from '../assets/art-shark.webp';
 import vanilla from '../assets/vanilla-sticker.webp';
 import vanillaNap from '../assets/vanilla-nap.webp';
 
+export const siteName = 'Vanilla';
+export const siteWordmark = '✧⊹˚🍨🍮✃⎧ᝰᥲꪀɪ፝֟ɪℓ𑄝੭⎭✔🍦🍰˚⊹✧';
+
 export const profile = {
   name: 'Mabel ou Bel', display: 'Mabel', greetingName: 'Mabel', alias: 'Kusurium', role: 'Artist / Programmer',
   intro: 'I’m Mabel (Bel works too), the artist and programmer behind Kusurium. I make things for the web, get attached to fictional characters, and like my sandbox games just a little chaotic.',
@@ -87,7 +90,7 @@ export const favorites = [
   ].map(([title,category,note])=>({title,category,note})),
 ];
 export const projects = [
-  ['Kusurium Café','Website','Built in this redesign','React · Vite · CSS','A static personal world with a visual novel archive, gallery, and local café interactions.','home'],
+  [siteName,'Website','Built in this redesign','React · Vite · CSS','A static personal world with a visual novel archive, gallery, and local café interactions.','home'],
   ['Digital Bedroom','UI experiment','Built in this redesign','CSS · React','A small illustrated room, with objects that open chapters of the site.','bedroom'],
   ['Identity Label Lab','Creative tool','Built in this redesign','Unicode · Clipboard','Copy and remix readable labels without pretending they’re a universal font.','identity'],
   ['The Sketch Archive','Art archive','Carried forward','Illustration · WebP','Four drawings preserved from the earlier site.','gallery'],

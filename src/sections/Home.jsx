@@ -1,5 +1,5 @@
 import {Icon} from '../components/ui';
-import {profile, interests, labels, journal} from '../data/profile';
+import {profile, interests, labels, journal, siteName, siteWordmark} from '../data/profile';
 import vanilla from '../assets/vanilla-sticker.webp';
 import ribbon from '../assets/ribbon-divider.webp';
 import pudding from '../assets/pudding.webp';
@@ -12,7 +12,7 @@ export function Home(){
   return <>
     <div className="home-hero">
       <figure className="vanilla-portrait"><img src={profile.portrait} width="736" height="753" alt="Vanilla, with silver hair, blue eyes and matching ribbons"/><figcaption>୨୧ Mabel ou Bel ୨୧</figcaption></figure>
-      <div className="hero-copy"><p className="issue">୨୧ THE LITTLE WEB CAFÉ</p><h1 tabIndex={-1}>Kusurium <em>Café</em><span className="hero-heart" aria-hidden="true"> ♡</span></h1><p className="hero-intro">Art, code & a spoonful of honey.</p><p className="japanese" lang="ja">いらっしゃいませ！</p></div>
+      <div className="hero-copy"><p className="issue">୨୧ THE LITTLE WEB CAFÉ</p><h1 className="site-wordmark" tabIndex={-1} aria-label={siteName}>{siteWordmark}</h1><p className="hero-intro">Art, code & a spoonful of honey.</p><p className="japanese" lang="ja">いらっしゃいませ！</p></div>
       <img className="vanilla-sticker" src={vanilla} alt="" width="400" height="379"/>
     </div>
     <div className="scrap-strip" aria-hidden="true"/>
