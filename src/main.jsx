@@ -48,7 +48,7 @@ function App(){
       <div className="top-caption"><span>୨୧ &nbsp; VANILLA, HONEY & LITTLE DELIGHTS</span><span lang="ja">小さなインターネット喫茶 &nbsp; ♡</span></div>
       <div className="cafe-frame">
         <header className="masthead">
-          <a className="brand" href="#home" aria-label={`${siteName} home`}><span className="brand-stamp" aria-hidden="true">♡</span><span><span className="site-wordmark" aria-hidden="true">{siteWordmark}</span><small>MABEL’S LITTLE WEB CAFÉ</small></span></a>
+          <a className="brand" href="#home" aria-label={`${siteName} home`}><span className="brand-stamp" aria-hidden="true">♡</span><span><span className="site-wordmark" aria-hidden="true">{siteWordmark}</span><small>{siteName.toUpperCase()}’S LITTLE WEB CAFÉ</small></span></a>
           <nav className="top-nav" aria-label="Featured chapters">
             {topLinks.map(([key,title,icon,color]) => <a key={key} className={color} aria-current={key===id?'page':undefined} href={`#${key}`}><Icon>{icon}</Icon>{title}</a>)}
           </nav>

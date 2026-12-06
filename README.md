@@ -1,6 +1,6 @@
 # Vanilla ♡
 
-A Nekopara-inspired personal web café for Mabel ou Bel, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). The site is built with React, Vite, and CSS. Its 22 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
+A Nekopara-inspired personal web café for Vanilla, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). The site is built with React, Vite, and CSS. Its 22 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
 
 ## Develop and build
 

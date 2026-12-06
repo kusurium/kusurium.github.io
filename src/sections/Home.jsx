@@ -11,7 +11,7 @@ export function Home(){
   const {status}=profile;
   return <>
     <div className="home-hero">
-      <figure className="vanilla-portrait"><img src={profile.portrait} width="736" height="753" alt="Vanilla, with silver hair, blue eyes and matching ribbons"/><figcaption>୨୧ Mabel ou Bel ୨୧</figcaption></figure>
+      <figure className="vanilla-portrait"><img src={profile.portrait} width="736" height="753" alt="Vanilla, with silver hair, blue eyes and matching ribbons"/><figcaption><Icon>🍦</Icon> {profile.name} <Icon>🍪</Icon></figcaption></figure>
       <div className="hero-copy"><p className="issue">୨୧ THE LITTLE WEB CAFÉ</p><h1 className="site-wordmark" tabIndex={-1} aria-label={siteName}>{siteWordmark}</h1><p className="hero-intro">Art, code & a spoonful of honey.</p><p className="japanese" lang="ja">いらっしゃいませ！</p></div>
       <img className="vanilla-sticker" src={vanilla} alt="" width="400" height="379"/>
     </div>

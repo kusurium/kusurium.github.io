@@ -11,8 +11,8 @@ export const siteName = 'Vanilla';
 export const siteWordmark = '✧⊹˚🍨🍮✃⎧ᝰᥲꪀɪ፝֟ɪℓ𑄝੭⎭✔🍦🍰˚⊹✧';
 
 export const profile = {
-  name: 'Mabel ou Bel', display: 'Mabel', greetingName: 'Mabel', alias: 'vanilla-phu', role: 'Artist / Programmer',
-  intro: 'I’m Mabel (Bel works too), the artist and programmer behind this little café. I make things for the web, get attached to fictional characters, and like my sandbox games just a little chaotic.',
+  name: siteName, alias: 'vanilla-phu', role: 'Artist / Programmer',
+  intro: `I’m ${siteName}, the artist and programmer behind this little café. I make things for the web, get attached to fictional characters, and like my sandbox games just a little chaotic.`,
   quote: 'Welcome to my little corner of the internet!', portrait, divider,
   status: { mood: '', listening: '', playing: '' },
   links: { GitHub: 'https://github.com/vanilla-phu', TikTok: 'https://www.tiktok.com/@kusurium', Roblox: 'https://www.roblox.com/users/9222110516/profile', Instagram: 'https://www.instagram.com/kusurium/' },
@@ -118,4 +118,4 @@ export const room = [
   ['window','✧','Window','A pastel view, purely imagined. Go downstairs for the café.','cafe'],['poster','☆','Anime poster','A little corner for character studies and expressive designs.','anime'],['photo','▧','Photo wall','Browse drawings and visual references in the gallery.','gallery'],['desk','⌘','Computer desk','Frontend code, Linux themes, and little experiments.','technology'],['books','▤','Game shelf','Head to the archive for sandboxes and co-op games.','gaming'],['bed','☾','Diary on the bed','Open design notes and future project ideas.','journal'],['record','♫','Record player','Visit the music room; this prop doesn’t play audio.','music'],
 ];
 export const friends = [];
-export const labels = ['୨୧ 𝘤at café 🐾','꒰ა choco ໒꒱ 🍫','˚₊‧ sweet shelf 🍰','✿ 𝘩oney notes 🍯','ฅ^•ﻌ•^ฅ mabel','⋆｡˚ 𝘬usurium ♡'];
+export const labels = ['୨୧ 𝘤at café 🐾','꒰ა choco ໒꒱ 🍫','˚₊‧ sweet shelf 🍰','✿ 𝘩oney notes 🍯',`🍦 ${siteName} 🍪`,'⋆｡˚ 𝘬usurium ♡'];
