@@ -4,7 +4,7 @@ import {ChapterSearch,Icon} from './components/ui';
 import {profile,groups,pages,characters,games,gallery,projects,menu,facts,siteName,siteWordmark} from './data/profile';
 import {Home} from './sections/Home';
 import {Anime,Gaming,Favorites,Gallery} from './sections/Archives';
-import {About,Personality,Interests,Tech,Art,Collections,Projects,Journal,Friends,Credits} from './sections/Editorial';
+import {About,Personality,Interests,Tech,Art,Collections,Projects,Friends} from './sections/Editorial';
 import {Music,Identity,Facts,Cafe,Bedroom,Guestbook} from './sections/Play';
 import {LoadingCard} from './components/LoadingCard';
 import {Orbit} from './sections/Orbit';
@@ -12,8 +12,8 @@ import './styles/site.css';
 import './styles/chapters.css';
 import './styles/vanilla.css';
 
-const chapters={home:Home,about:About,personality:Personality,interests:Interests,anime:Anime,gaming:Gaming,technology:Tech,art:Art,music:Music,favorites:Favorites,collections:Collections,identity:Identity,projects:Projects,journal:Journal,friends:Friends,facts:Facts,cafe:Cafe,bedroom:Bedroom,gallery:Gallery,guestbook:Guestbook,credits:Credits};
-const intros={about:['自己紹介','The person behind the little café.'],personality:['プロフィール','A playable-character dossier, minus the boss fights.'],interests:['好きなこと','The shelves where my interests live.'],anime:['キャラクター図鑑','A visual novel-style archive of characters who caught my attention.'],gaming:['ゲーム棚','Sandboxes, ragdolls, and digital dress-up.'],technology:['作業机','Code, software, and spaces made a little more personal.'],art:['お絵描き','Linework, character studies, and drawings from the archive.'],music:['音楽室','A small listening alcove.'],favorites:['お気に入り','Browse the things known to interest me.'],collections:['コレクション','Drawers of references, themes, and visual keepsakes.'],identity:['デジタル工房','Profile styling and a tiny Unicode label laboratory.'],projects:['制作ノート','Things that exist, things brought forward, and what might come next.'],journal:['日記','Site notes, creative reflections, and ideas to revisit.'],friends:['友だち','A warm table for good company.'],facts:['豆知識','A deck of little things about me.'],bedroom:['小さな部屋','A make-believe room with clickable keepsakes.'],cafe:['ねこカフェ','The drinks are imaginary. The welcome is real.'],gallery:['ギャラリー','A wall of sketches and aesthetic references.'],guestbook:['ゲストブック','Leave a paw print on this device.'],credits:['クレジット','A few thank-yous before you go.']};
+const chapters={home:Home,about:About,personality:Personality,interests:Interests,anime:Anime,gaming:Gaming,technology:Tech,art:Art,music:Music,favorites:Favorites,collections:Collections,identity:Identity,projects:Projects,friends:Friends,facts:Facts,cafe:Cafe,bedroom:Bedroom,gallery:Gallery,guestbook:Guestbook};
+const intros={about:['自己紹介','The person behind the little café.'],personality:['プロフィール','A playable-character dossier, minus the boss fights.'],interests:['好きなこと','The shelves where my interests live.'],anime:['キャラクター図鑑','A visual novel-style archive of characters who caught my attention.'],gaming:['ゲーム棚','Sandboxes, ragdolls, and digital dress-up.'],technology:['作業机','Code, software, and spaces made a little more personal.'],art:['お絵描き','Linework, character studies, and drawings from the archive.'],music:['音楽室','A small listening alcove.'],favorites:['お気に入り','Browse the things known to interest me.'],collections:['コレクション','Drawers of references, themes, and visual keepsakes.'],identity:['デジタル工房','Profile styling and a tiny Unicode label laboratory.'],projects:['制作ノート','Things that exist, things brought forward, and what might come next.'],friends:['友だち','A warm table for good company.'],facts:['豆知識','A deck of little things about me.'],bedroom:['小さな部屋','A make-believe room with clickable keepsakes.'],cafe:['ねこカフェ','The drinks are imaginary. The welcome is real.'],gallery:['ギャラリー','A wall of sketches and aesthetic references.'],guestbook:['ゲストブック','Leave a paw print on this device.']};
 chapters.mei = Orbit;
 intros.mei = ['星の窓', 'A little window into the cosmos.'];
 const legacy={agent:'about',city:'home',archive:'projects',signal:'friends',stats:'personality',skills:'interests',equipment:'personality',commissions:'projects',discs:'music',gadgets:'technology',stickers:'gallery',system:'technology'};
@@ -61,7 +61,7 @@ function App(){
             <div className="directory-head"><Icon>୨୧</Icon><span>Table of Contents<small lang="ja">ご案内</small></span><Icon>୨୧</Icon></div>
             <nav aria-label="All chapters">
               {groups.map(([title,links],index) => <div key={title} className="nav-group">
-                <p><Icon>{['🐈','🍫','🍰','🍯'][index]}</Icon> {title}</p>
+                <p><Icon>{['🐈','🍰','🍯'][index]}</Icon> {title}</p>
                 {links.map(([key,label,icon]) => <a key={key} href={`#${key}`} aria-current={key===id?'page':undefined} onClick={() => setMobile(false)}><Icon>{icon}</Icon>{label}{key===id&&<span className="current-mark" aria-hidden="true">✦</span>}</a>)}
               </div>)}
             </nav>
@@ -83,7 +83,7 @@ function App(){
         </div>
         <footer className="footer">
           <div><strong aria-label={siteName}><span className="site-wordmark" aria-hidden="true">{siteWordmark}</span></strong><p>A little corner of the internet, decorated by hand.</p></div>
-          <div><a href={profile.links.GitHub}>GitHub ↗</a><a href="#credits">Credits</a><button type="button" onClick={() => { window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); document.querySelector('.brand').focus({preventScroll:true}); }}>↑ Top</button></div>
+          <div><a href={profile.links.GitHub}>GitHub ↗</a><button type="button" onClick={() => { window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); document.querySelector('.brand').focus({preventScroll:true}); }}>↑ Top</button></div>
         </footer>
       </div>
       <div className="bottom-caption"><span>♡ &nbsp; THANK YOU FOR VISITING</span><span>ฅ(^•ﻌ•^)ฅ</span></div>

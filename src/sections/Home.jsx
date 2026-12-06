@@ -1,5 +1,5 @@
 import {Icon} from '../components/ui';
-import {profile, interests, labels, journal, siteName, siteWordmark} from '../data/profile';
+import {profile, interests, labels, siteName, siteWordmark} from '../data/profile';
 import vanilla from '../assets/vanilla-sticker.webp';
 import ribbon from '../assets/ribbon-divider.webp';
 import pudding from '../assets/pudding.webp';
@@ -24,7 +24,7 @@ export function Home(){
      <div className="subheading"><p className="eyebrow">˚₊‧ FRESH FROM THE COUNTER 🍯</p><h2>Vanilla’s pastry case</h2></div>
      <div className="pastry-case">{[[pudding,'Vanilla pudding','🍮'],[macaron,'Vanilla macaron','୨୧'],[cheesecake,'Cloud cheesecake','♡']].map(([image,title,icon])=><a href="#cafe" key={title}><img src={image} alt="" loading="lazy"/><strong>{title}</strong><Icon>{icon}</Icon></a>)}</div>
      <div className="divider-art"><img src={profile.divider} width="1280" height="263" alt="" loading="lazy"/></div>
-    <div className="status-board"><article><Icon>♡</Icon><h3>Mood</h3><p>{status.mood||'No mood posted'}</p></article><article><Icon>♫</Icon><h3>Listening</h3><p>{status.listening||'No track posted'}</p></article><article><Icon>♟</Icon><h3>Playing</h3><p>{status.playing||'No game posted'}</p></article><article><Icon>✎</Icon><h3>Latest update</h3><a href="#journal">{journal[0][2]} ↗</a></article></div>
+    <div className="status-board"><article><Icon>♡</Icon><h3>Mood</h3><p>{status.mood||'No mood posted'}</p></article><article><Icon>♫</Icon><h3>Listening</h3><p>{status.listening||'No track posted'}</p></article><article><Icon>♟</Icon><h3>Playing</h3><p>{status.playing||'No game posted'}</p></article><article><Icon>♡</Icon><h3>Guestbook</h3><a href="#guestbook">Leave a paw print ↗</a></article></div>
     <div className="subheading"><p className="eyebrow">CHOOSE YOUR NEXT STOP</p><h2>Little things to explore</h2></div><InterestTiles items={interests.slice(0,3)}/>
     <div className="label-ribbon" aria-hidden="true">{labels.slice(0,4).map(x=><span key={x}>{x}</span>)}</div>
   </>;

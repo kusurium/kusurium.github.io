@@ -1,6 +1,6 @@
 # Vanilla ♡
 
-A Nekopara-inspired personal web café for Vanilla, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). The site is built with React, Vite, and CSS. Its 22 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
+A Nekopara-inspired personal web café for Vanilla, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). The site is built with React, Vite, and CSS. Its 20 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
 
 ## Develop and build
 
@@ -23,8 +23,8 @@ The workflow builds the static artifact from the lockfile; it needs no API keys.
 
 ## Personalize
 
-- `src/data/profile.js`: identity, social links, status widgets, archive records, art, project ideas, music, café menu, journal entries, and opted-in friends. Unknown personal information was intentionally left unclaimed. Set `profile.status` to update the homepage; add records to `music.tracks` with `title` and an optional playable `src` URL.
-- `src/assets`: optimized WebP images. Replace asset files and update imports, descriptions, and credits together. The Vanilla portrait, dessert images, watercolor dividers, and animated Nekopara loading GIF came from the supplied references; the four sketch images were carried forward from the old site. Reference images are not presented as original art.
+- `src/data/profile.js`: identity, social links, status widgets, archive records, art, project ideas, music, café menu, and opted-in friends. Unknown personal information was intentionally left unclaimed. Set `profile.status` to update the homepage; add records to `music.tracks` with `title` and an optional playable `src` URL.
+- `src/assets`: optimized WebP images. Replace asset files and update imports, descriptions, and credits together. The Vanilla portrait, dessert images, watercolor dividers, and animated Nekopara loading GIF came from the supplied references; the four sketch images were carried forward from the old site. This is an unofficial fan site. Nekopara and its characters belong to NEKO WORKs and their respective rights holders. The scrapbook and decorative lettering were inspired by the supplied xiushoppe and juminocore references.
 - `src/styles`: color tokens and layout. The two CSS files separate shared framing from chapter-specific treatments. Typography uses Google Fonts with local fallbacks.
 - `src/sections`: chapter layouts and interactive features. Public navigation metadata lives in `groups` in `src/data/profile.js`.
 - Visitor guestbook entries and listening notes are stored only in that visitor’s browser. Café notes/orders are temporary. Nothing is shared publicly or sent to the site owner.

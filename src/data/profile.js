@@ -20,11 +20,12 @@ export const profile = {
 };
 export const groups = [
   ['The Front Room', [['home','Home','⌂'],['about','About Me','♡'],['personality','Personality','✿'],['interests','My Interests','✦']]],
-  ['The Archive', [['anime','Anime','☆'],['gaming','Gaming','♟'],['technology','Technology','⌘'],['art','Art & Creativity','✎'],['music','Music','♫'],['favorites','Favorites','♥'],['collections','Collections','❋']]],
-  ['The Studio', [['identity','Digital Identity','୨୧'],['projects','Creative Projects','✦'],['journal','Journal','✎'],['friends','Friends','♡'],['mei','Mei’s Orbit','✩'],['facts','Fun Facts','✧'],['bedroom','Digital Bedroom','☾']]],
-  ['The Café', [['cafe','Cat Café','♨'],['gallery','Gallery','▧'],['guestbook','Guestbook','✉'],['credits','Credits','✿']]],
+  ['The Studio', [['identity','Digital Identity','୨୧'],['projects','Creative Projects','✦'],['friends','Friends','♡'],['mei','Mei’s Orbit','✩'],['facts','Fun Facts','✧'],['bedroom','Digital Bedroom','☾']]],
+  ['The Café', [['cafe','Cat Café','♨'],['gallery','Gallery','▧'],['guestbook','Guestbook','✉']]],
 ];
-export const pages = groups.flatMap(([group, items]) => items.map(([id,title,icon]) => ({group,id,title,icon})));
+const interestChapters = ['My Interests', [['anime','Anime','☆'],['gaming','Gaming','♟'],['technology','Technology','⌘'],['art','Art & Creativity','✎'],['music','Music','♫'],['favorites','Favorites','♥'],['collections','Collections','❋']]];
+export const pages = [groups[0], interestChapters, ...groups.slice(1)]
+  .flatMap(([group, items]) => items.map(([id,title,icon]) => ({group,id,title,icon})));
 export const personality = {
   traits: [['Playful & silly','Unexpected jokes, funny games, and a soft spot for the absurd.'],['Curious & creative','Drawing, tinkering, and making digital spaces feel like mine.'],['Affectionate','I get attached to the people and things I really care about.'],['A little absent-minded','Occasionally lazy, occasionally unintentionally funny; not a corporate character sheet.']],
   meters: [['Creativity',5],['Curiosity',5],['Humor',4],['Gaming enthusiasm',4],['Chaotic energy',4],['Affection',5],['Sleepiness',3]],
@@ -36,6 +37,8 @@ export const interests = [
   ['technology','⌘','The Workbench','Frontend, Linux themes, and little software experiments.'],
   ['identity','୨୧','Identity Lab','Readable Unicode, profile details, and digital dress-up.'],
   ['music','♫','Listening Alcove','Anime soundtracks, vocal synth, and shelves ready for new discoveries.'],
+  ['favorites','♥','Favorites','Browse the people, games, and styles that inspire me.'],
+  ['collections','❋','Collections','Open drawers of drawings, references, and design ideas.'],
 ];
 export const characters = [
   {title:'Vanilla', series:'Nekopara', category:'Slice of life', icon:'୨୧', image:vanilla, archetype:'The quiet catgirl', description:'Vanilla is Chocola’s twin and one of the catgirls at La Soleil, the pâtisserie in Nekopara.', personality:'Reserved, observant, and dryly funny.', note:'Silver hair, little blue bows, and a sleepy expression set the mood for this café.', tags:['cats','pâtisserie','visual novel']},
@@ -71,7 +74,6 @@ export const collections = [
   ['❋','Character References','Study expression, silhouette, hair, and accessories through character files.','anime'],
   ['୨୧','Typography & Icons','Rounded lettering, Japanese subtitles, Unicode bows, and tiny sign marks.','identity'],
   ['▧','Walls & Themes','Wallpaper, color, browser and desktop theme ideas; no personal wallpaper files on display yet.','technology'],
-  ['♡','Site Inspiration','Pastel scrapbook references and vintage personal-web patterns.','credits'],
   ['✦','Creative Keepsakes','Interfaces actually built for this site, from the menu to the bedroom.','projects'],
 ];
 export const favorites = [
@@ -96,11 +98,6 @@ export const projects = [
   ['The Sketch Archive','Art archive','Carried forward','Illustration · WebP','Four drawings preserved from the earlier site.','gallery'],
   ['Browser & desktop theme ideas','Theme concepts','Idea shelf','CSS · Linux','An idea board for pastel browser accents and icon sets, not a released theme.','technology'],
 ];
-export const journal = [
-  ['Website update','Opening issue','The café redesign','The old terminal layout was backed up. This edition introduces the café entrance, searchable archives, guestbook demo, and digital bedroom.'],
-  ['Creative note','Design notebook','Soft without being all pink','Use vanilla paper, blueberry borders, strawberry icing accents, and warm cocoa text. Let small polka dots and stitch details do some of the decorating.'],
-  ['Future idea','Idea shelf','Small things to try next','Possible next additions: a new sketch, another set of Unicode labels, or a seasonal menu. This is an idea list, not a record of personal milestones.'],
-];
 export const facts = [
   'Vanilla’s café brings my art and programming together in one place.',
   'I like Unicode decorations that still look like actual letters.',
@@ -115,7 +112,7 @@ export const menu = [
 ];
 export const welcomes = ['Irasshaimase! The window seat is yours. ♡','Welcome in! Mind the little paw prints by the counter.','A table for one, and an imaginary cake for two?','Come in, take a breath, and pick something sweet.'];
 export const room = [
-  ['window','✧','Window','A pastel view, purely imagined. Go downstairs for the café.','cafe'],['poster','☆','Anime poster','A little corner for character studies and expressive designs.','anime'],['photo','▧','Photo wall','Browse drawings and visual references in the gallery.','gallery'],['desk','⌘','Computer desk','Frontend code, Linux themes, and little experiments.','technology'],['books','▤','Game shelf','Head to the archive for sandboxes and co-op games.','gaming'],['bed','☾','Diary on the bed','Open design notes and future project ideas.','journal'],['record','♫','Record player','Visit the music room; this prop doesn’t play audio.','music'],
+  ['window','✧','Window','A pastel view, purely imagined. Go downstairs for the café.','cafe'],['poster','☆','Anime poster','A little corner for character studies and expressive designs.','anime'],['photo','▧','Photo wall','Browse drawings and visual references in the gallery.','gallery'],['desk','⌘','Computer desk','Frontend code, Linux themes, and little experiments.','technology'],['books','▤','Game shelf','Browse sandboxes and co-op games.','gaming'],['bed','☾','Notebook on the bed','Browse ideas on the creative project shelf.','projects'],['record','♫','Record player','Visit the music room; this prop doesn’t play audio.','music'],
 ];
 export const friends = [];
 export const labels = ['୨୧ 𝘤at café 🐾','꒰ა choco ໒꒱ 🍫','˚₊‧ sweet shelf 🍰','✿ 𝘩oney notes 🍯',`🍦 ${siteName} 🍪`,'⋆｡˚ 𝘬usurium ♡'];
