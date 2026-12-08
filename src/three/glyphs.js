@@ -209,13 +209,15 @@ export const glyphNames = Object.keys(models);
 let renderer, scene, camera, items = new Set(), frame = 0, failed = false;
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MAX = 192;
+// Every glyph due this frame is drawn into one atlas, so the GPU is read back once per frame instead of once per glyph.
+const AW = 512, AH = 384;
 
 function init() {
   if (renderer || failed) return !failed;
   try {
-    renderer = new WebGLRenderer({alpha: true, antialias: false, powerPreference: 'low-power', preserveDrawingBuffer: true});
+    renderer = new WebGLRenderer({alpha: true, antialias: false, powerPreference: 'low-power', premultipliedAlpha: false});
     renderer.setPixelRatio(1);
-    renderer.setSize(MAX, MAX, false);
+    renderer.setSize(AW, AH, false);
     renderer.setClearColor(0x000000, 0);
     renderer.setScissorTest(true);
     scene = new Scene();
@@ -225,33 +227,64 @@ function init() {
   } catch { failed = true; return false; }
 }
 
-function draw(item, t) {
-  const {res, ctx, root, tick, hover} = item;
-  scene.add(root);
-  const spin = item.spin * (1 + hover.amt * 3);
-  item.angle += spin * item.dt;
+let pixels, gl;
+function pose(item, t) {
+  const {root, tick, hover} = item;
+  item.angle += item.spin * (1 + hover.amt * 3) * item.dt;
   root.rotation.y = item.angle + hover.x * .5;
-  root.rotation.x = (root.rotation.x || 0);
   tick(t + item.offset, root);
   root.rotation.x += hover.y * .35;
-  renderer.setViewport(0, 0, res, res);
-  renderer.setScissor(0, 0, res, res);
-  renderer.render(scene, camera);
-  ctx.clearRect(0, 0, res, res);
-  ctx.drawImage(renderer.domElement, 0, MAX - res, res, res, 0, 0, res, res);
-  scene.remove(root);
 }
 
-let last = 0;
+function flush(batch, used) {
+  if (!batch.length) return;
+  gl ??= renderer.getContext();
+  pixels ??= new Uint8Array(AW * AH * 4);
+  // WebGL rows run bottom-up, so the used strip sits at the top of the drawing buffer.
+  gl.readPixels(0, AH - used, AW, used, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  for (const [item, x, y] of batch) {
+    const r = item.res, img = item.img ??= item.ctx.createImageData(r, r), out = img.data;
+    for (let row = 0; row < r; row++) {
+      const src = ((used - 1 - y - row) * AW + x) * 4;
+      out.set(pixels.subarray(src, src + r * 4), row * r * 4);
+    }
+    item.ctx.putImageData(img, 0, 0);
+  }
+}
+
+function drawAll(list, t) {
+  list.sort((a, b) => b.res - a.res);
+  let x = 0, y = 0, row = 0, batch = [];
+  for (const item of list) {
+    const r = item.res;
+    if (x + r > AW) { x = 0; y += row; row = 0; }
+    if (y + r > AH) { flush(batch, AH); batch = []; x = y = row = 0; }
+    pose(item, t);
+    scene.add(item.root);
+    renderer.setViewport(x, AH - y - r, r, r);
+    renderer.setScissor(x, AH - y - r, r, r);
+    renderer.render(scene, camera);
+    scene.remove(item.root);
+    batch.push([item, x, y]);
+    x += r; row = Math.max(row, r);
+  }
+  flush(batch, Math.min(AH, y + row));
+}
+const draw = (item, t) => drawAll([item], t);
+
+let last = 0, step = 33;
+export function setGlyphRate(lite) { step = lite ? 66 : 33; }
 function loop(now) {
   frame = requestAnimationFrame(loop);
-  if (now - last < 33) return;
-  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (now - last < step) return;
+  const dt = Math.min(.15, (now - last) / 1000); last = now;
   time.value = now / 1000;
+  const due = [];
   for (const item of items) {
     item.hover.amt += ((item.hover.on ? 1 : 0) - item.hover.amt) * .12;
-    if (item.visible) { item.dt = dt; draw(item, now / 1000); }
+    if (item.visible) { item.dt = dt; due.push(item); }
   }
+  if (due.length) drawAll(due, now / 1000);
   if (!items.size) { cancelAnimationFrame(frame); frame = 0; }
 }
 

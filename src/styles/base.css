@@ -48,7 +48,7 @@ p { margin: 0 0 .7em; }
 .ok { color: var(--ok); }
 
 .backdrop { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; image-rendering: pixelated; }
-.crt { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+.crt { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); }
 .crt::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 2, 12, .55)); }
 .scroll-meter { position: fixed; left: 0; top: 0; height: 2px; width: var(--p, 0%); background: linear-gradient(90deg, var(--accent-2), var(--glow)); z-index: 80; box-shadow: 0 0 10px var(--accent); }
 
@@ -207,11 +207,28 @@ button.chip:hover { background: var(--accent); color: var(--bg); }
   body { font-size: 13.5px; }
   .statusbar { gap: 1px; padding: 0 .3rem; }
   .sb-seg { padding: 0 .45rem; }
-  .sb-brand span { display: none; }
+  .sb-fx small, .sb-fx .fx-word { display: none; }
+  .sb-brand > span:not(.glyph) { display: none; }
+  .sb-brand { flex: none; padding-right: .2rem; }
+  .sb-search { display: none; }
+  .sb-select select { max-width: 6.5rem; text-overflow: ellipsis; }
   .sb-time { display: none; }
   .page-head .glyph { --g: 64px !important; }
   .palette-list a { grid-template-columns: auto 1fr; }
   .pl-blurb { display: none; }
+}
+
+/* effects: lite keeps every animation but drops the costly compositing work */
+.sb-fx small { font-size: .78em; color: var(--mute); }
+:root[data-fx='lite'] .glyph canvas { filter: none; }
+:root[data-fx='lite'] .statusbar, :root[data-fx='lite'] .tree, :root[data-fx='lite'] .page-body, :root[data-fx='lite'] .modal-scrim { backdrop-filter: none; }
+:root[data-fx='lite'] .page-body, :root[data-fx='lite'] .tree { background: rgba(5, 15, 42, .9); }
+:root[data-fx='lite'] .pane::before { animation: none; background-position: 50% 0; opacity: .45; }
+:root[data-fx='lite'] .crt::after { display: none; }
+@keyframes page-in-lite { from { opacity: 0; transform: translateY(14px); } }
+:root[data-fx='lite'] .page-body { animation-name: page-in-lite; }
+@media (pointer: coarse) {
+  .page-body, .tree { backdrop-filter: none; background: rgba(5, 15, 42, .88); }
 }
 
 @media (prefers-reduced-motion: reduce) {

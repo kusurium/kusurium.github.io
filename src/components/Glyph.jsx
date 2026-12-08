@@ -1,8 +1,13 @@
 import {useEffect, useRef, useState} from 'react';
+import {lite, onFx} from '../utils/perf';
 
 const fallback = {fish: '><>', angler: '<°)))<', jelly: '(:∴:)', star: '✦', moon: '☾', neptune: '♆', sun: '☼', block: '▣', cup: '☕︎', flower: '✿', pill: '⬭'};
 let engine;
-const load = () => engine ??= import('../three/glyphs.js');
+const load = () => engine ??= import('../three/glyphs.js').then(m => {
+  m.setGlyphRate(lite());
+  onFx(() => m.setGlyphRate(lite()));
+  return m;
+});
 
 export function Glyph({name, size = 48, res, spin, className = '', label}) {
   const canvas = useRef(null);

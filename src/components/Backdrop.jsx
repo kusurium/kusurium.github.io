@@ -1,4 +1,5 @@
 import {useEffect, useRef} from 'react';
+import {lite, onFx} from '../utils/perf';
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
 const PAL = [[2, 6, 20], [4, 12, 36], [7, 21, 58], [10, 32, 86], [14, 46, 118], [20, 64, 150]];
@@ -37,9 +38,17 @@ export function Backdrop({depth = 0}) {
         }
       }
     }
-    function px(x, y, c, s = 1) { ctx.fillStyle = c; ctx.fillRect(x | 0, y | 0, s, s); }
+    let frameBuf, d32, base32;
+    const hex = {};
+    const col = c => hex[c] ??= (() => { const n = parseInt(c.slice(1), 16); return (255 << 24) | ((n & 255) << 16) | (n & 0xff00) | (n >> 16); })();
+    function px(x, y, c) {
+      x |= 0; y |= 0;
+      if (x < 0 || y < 0 || x >= w || y >= h) return;
+      d32[y * w + x] = col(c);
+    }
     function render(t, dt) {
-      ctx.putImageData(base, 0, 0);
+      if (!frameBuf || frameBuf.width !== w || frameBuf.height !== h) { frameBuf = ctx.createImageData(w, h); d32 = new Uint32Array(frameBuf.data.buffer); base32 = new Uint32Array(base.data.buffer); }
+      d32.set(base32);
       const shift = depthRef.current * 6;
       // moon
       const mx = w * .78 | 0, my = h * .2 - shift | 0, mr = Math.max(7, Math.min(w, h) * .07) | 0;
@@ -86,10 +95,11 @@ export function Backdrop({depth = 0}) {
         const x = b.x + Math.sin(t * 2 + b.p) * 2;
         px(x, b.y, '#7fc0ff'); if (b.v > 9) { px(x + 1, b.y, '#3d7fe0'); px(x, b.y + 1, '#3d7fe0'); }
       }
+      ctx.putImageData(frameBuf, 0, 0);
     }
     function loop(now) {
       raf = requestAnimationFrame(loop);
-      if (now - last < 40) return;
+      if (now - last < (lite() ? 90 : 40)) return;
       const dt = Math.min(.1, (now - last) / 1000); last = now;
       render(now / 1000, dt);
     }
@@ -100,7 +110,8 @@ export function Backdrop({depth = 0}) {
     addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', start);
     reduced.addEventListener?.('change', start);
-    return () => { cancelAnimationFrame(raf); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', start); reduced.removeEventListener?.('change', start); };
+    const offFx = onFx(start);
+    return () => { offFx(); cancelAnimationFrame(raf); removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', start); reduced.removeEventListener?.('change', start); };
   }, []);
   return <canvas ref={ref} className="backdrop" aria-hidden="true"/>;
 }

@@ -283,3 +283,5 @@
   .yuri-petals, .trail, .orbit-ring { animation: none; }
   .yuri-petals { display: none; }
 }
+:root[data-fx='lite'] .scan { mix-blend-mode: normal; opacity: .5; }
+:root[data-fx='lite'] .hero-title { filter: none; text-shadow: none; }

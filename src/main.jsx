@@ -12,6 +12,7 @@ import {Guestbook, Links, Terminal} from './sections/Net';
 import {Orbit} from './sections/Orbit';
 import {Yuri} from './sections/Yuri';
 import {moonPhase} from './sections/sky-math';
+import {cycleFx, startFx, useFx} from './utils/perf';
 import './styles/fonts.css';
 import './styles/base.css';
 import './styles/pages.css';
@@ -30,6 +31,7 @@ function StatusBar({page, loading, onPalette, font, setFont, theme, setTheme}) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 15000); return () => clearInterval(id); }, []);
   const phase = moonPhase(now);
+  const [fxMode, fxNow] = useFx();
   return <header className="statusbar">
     <a className="sb-brand" href="#home"><Glyph name="moon" size={26}/><span>vanilla<b>os</b></span></a>
     <span className="sb-seg sb-path" aria-label={`Current page: ${page.path}`}><span aria-hidden="true">{loading ? '◌' : '●'}</span> {page.path}</span>
@@ -39,6 +41,7 @@ function StatusBar({page, loading, onPalette, font, setFont, theme, setTheme}) {
       <select value={font} onChange={e => setFont(e.target.value)}>{FONTS.map(([id, n]) => <option key={id} value={id}>{n}</option>)}</select>
     </label>
     <button type="button" className="sb-seg" onClick={() => setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])} aria-label={`Colour theme: ${theme}. Click to change.`}><span className={`swatch t-${theme}`} aria-hidden="true"/> {theme}</button>
+    <button type="button" className="sb-seg sb-fx" onClick={cycleFx} title="Effects: auto picks lite on slow devices" aria-label={`Effects: ${fxMode}${fxMode === 'auto' ? ` (${fxNow})` : ''}. Click to change.`}><span aria-hidden="true">{fxNow === 'lite' ? '◇' : '◆'}</span><span aria-hidden="true">fx<span className="fx-word">:{fxNow}</span></span>{fxMode === 'auto' && <small aria-hidden="true">auto</small>}</button>
     <span className="sb-seg sb-moon" title={phase.name}><span aria-hidden="true">{phase.emoji}</span><span className="sr">{phase.name}</span></span>
     <span className="sb-seg sb-time">{now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}</span>
   </header>;
@@ -180,4 +183,5 @@ function App() {
   </>;
 }
 
+startFx();
 createRoot(document.getElementById('root')).render(<App/>);
