@@ -117,7 +117,7 @@ body {
 .url-path { display: inline-block; color: var(--cocoa); animation: type-in .55s steps(8) both; }
 .url-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #d97aa8; animation: caret 1s steps(1) infinite; }
 .url-star { color: #e2b453; animation: twinkle 2s ease-in-out infinite; }
-.browser-cat { flex-shrink: 0; color: #a07455; font-weight: 900; animation: cat-hop 2.2s var(--bounce) infinite; }
+.browser-cat { flex-shrink: 0; text-decoration: none; color: #a07455; font-weight: 900; animation: cat-hop 2.2s var(--bounce) infinite; }
 
 .bookmark-bar { display: flex; gap: 6px; padding: 7px 12px 8px; overflow-x: auto; background: #fffaf2; scrollbar-width: thin; }
 .bookmark-bar a {
@@ -324,3 +324,25 @@ input:focus, textarea:focus, select:focus { border-color: var(--icy-blue); box-s
   .sweet-sky, .sprinkle-layer, .scroll-meter, .cafe-frame::before { display: none; }
   .url-bar::after, .home-hero::after { display: none; }
 }
+
+/* ---------- secret lily garden ---------- */
+.secret-heart { text-decoration: none; opacity: .55; transition: opacity .3s, transform .3s var(--bounce); display: inline-block; }
+.secret-heart:hover, .secret-heart:focus-visible { opacity: 1; transform: scale(1.3) rotate(-10deg); }
+.chapter-yuri .chapter-title { background-image: radial-gradient(circle, #fff 1px, transparent 1.4px), linear-gradient(112deg, #fbd3e6, #f3e3ff, #fff1dc); }
+.chapter-yuri .chapter-title::after { content: '🌷 ♡ 🌸 ♡ 🌷'; }
+.yuri-dedication { margin-bottom: 1rem; background: linear-gradient(135deg, #fff5fa, #fdf0ff); }
+.yuri-dedication h2 { color: #a2457a; margin: .3rem 0 .5rem; }
+.yuri-frame { position: relative; width: min(100%, 460px); margin: 0 auto 1.2rem; padding: 10px 10px 4px; background: #fff; border: 2px solid #f1b6d2; border-radius: 22px; box-shadow: 0 0 0 6px #fde6f1, 0 14px 28px #c56f9a33; animation: portrait-sway 6s ease-in-out infinite; }
+.yuri-frame img { width: 100%; border-radius: 14px; }
+.yuri-frame figcaption { text-align: center; padding: .55rem 0; font-weight: 900; color: #a2457a; }
+.yuri-petals { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.yuri-petals span { position: absolute; left: calc(var(--n) * 12.5% + 2%); top: -14px; font-size: 1.2rem; animation: petal-fall calc(5s + var(--n) * .6s) ease-in calc(var(--n) * -.9s) infinite; }
+.yuri-notes .interest-tile { background: #fff3f9; }
+.yuri-notes .interest-tile:nth-child(2) { background: #f7f0ff; }
+.yuri-love { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; margin: 1.2rem 0 .4rem; }
+.yuri-love button { min-height: 42px; padding: .5rem 1.1rem; border: 1px solid #dd8fb6; border-radius: 99px; background: #f8c4dc; color: #6e2c50; font-weight: 900; transition: transform .3s var(--bounce); }
+.yuri-love button:hover { transform: scale(1.08) rotate(-2deg); }
+.yuri-love button:active { animation: jelly .5s both; }
+.yuri-hint { text-align: center; font-size: .8rem; color: var(--muted); }
+@keyframes petal-fall { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .9; } 100% { transform: translateY(520px) translateX(30px) rotate(300deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .yuri-petals { display: none; } }

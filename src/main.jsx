@@ -8,6 +8,7 @@ import {About,Personality,Interests,Tech,Art,Collections,Projects,Friends} from 
 import {Music,Identity,Facts,Cafe,Bedroom,Guestbook} from './sections/Play';
 import {LoadingCard} from './components/LoadingCard';
 import {Orbit} from './sections/Orbit';
+import {Yuri} from './sections/Yuri';
 import './styles/site.css';
 import './styles/chapters.css';
 import './styles/vanilla.css';
@@ -16,9 +17,12 @@ import './styles/sparkle.css';
 const chapters={home:Home,about:About,personality:Personality,interests:Interests,anime:Anime,gaming:Gaming,technology:Tech,art:Art,music:Music,favorites:Favorites,collections:Collections,identity:Identity,projects:Projects,friends:Friends,facts:Facts,cafe:Cafe,bedroom:Bedroom,gallery:Gallery,guestbook:Guestbook};
 const intros={about:['自己紹介','The person behind the little café.'],personality:['プロフィール','A playable-character dossier, minus the boss fights.'],interests:['好きなこと','The shelves where my interests live.'],anime:['キャラクター図鑑','A visual novel-style archive of characters who caught my attention.'],gaming:['ゲーム棚','Sandboxes, ragdolls, and digital dress-up.'],technology:['作業机','Code, software, and spaces made a little more personal.'],art:['お絵描き','Linework, character studies, and drawings from the archive.'],music:['音楽室','A small listening alcove.'],favorites:['お気に入り','Browse the things known to interest me.'],collections:['コレクション','Drawers of references, themes, and visual keepsakes.'],identity:['デジタル工房','Profile styling and a tiny Unicode label laboratory.'],projects:['制作ノート','Things that exist, things brought forward, and what might come next.'],friends:['友だち','A warm table for good company.'],facts:['豆知識','A deck of little things about me.'],bedroom:['小さな部屋','A make-believe room with clickable keepsakes.'],cafe:['ねこカフェ','The drinks are imaginary. The welcome is real.'],gallery:['ギャラリー','A wall of sketches and aesthetic references.'],guestbook:['ゲストブック','Leave a paw print on this device.']};
 chapters.mei = Orbit;
+chapters.yuri = Yuri;
+intros.yuri = ['百合の庭', 'Shh… you found the secret lily garden.'];
+const secret = {group: 'Secret', id: 'yuri', title: 'Secret Lily Garden', icon: '🌷'};
 intros.mei = ['星の窓', 'A little window into the cosmos.'];
 const legacy={agent:'about',city:'home',archive:'projects',signal:'friends',stats:'personality',skills:'interests',equipment:'personality',commissions:'projects',discs:'music',gadgets:'technology',stickers:'gallery',system:'technology'};
-const route=()=>{const key=location.hash.slice(1);return pages.some(x=>x.id===key)?key:Object.hasOwn(legacy,key)?legacy[key]:'home';};
+const route=()=>{const key=location.hash.slice(1);return key===secret.id||pages.some(x=>x.id===key)?key:Object.hasOwn(legacy,key)?legacy[key]:'home';};
 const records=(xs,to,group)=>xs.map(x=>({...x,to,group}));
 const searchIndex=[...pages.map(x=>({...x,to:x.id,description:intros[x.id]?.[1]})),...records(characters,'anime','Character'),...records(games,'gaming','Game'),...records(gallery,'gallery','Gallery'),...records(projects.map(([title,category,,,description])=>({title,category,description})),'projects','Project'),...records(menu.map(([title,category,,description])=>({title,category,description})),'cafe','Menu'),...records(facts.map(title=>({title})),'facts','Fact')];
 const tabs=[...new Set(pages.map(x=>x.group))].map((group,index)=>[group,['🐈','🍫','🍰','🍯'][index]??'🍦']);
@@ -30,9 +34,9 @@ function App(){
   const [readyId, setReadyId] = useState(null);
   const [reloads, setReloads] = useState(0);
   const loading = readyId !== id;
-  const i=pages.findIndex(x=>x.id===id);const page=pages[i];const Chapter=chapters[id];
+  const i=pages.findIndex(x=>x.id===id);const page=pages[i]??secret;const Chapter=chapters[id];
   const [tab,setTab]=useState(page.group);
-  useEffect(()=>setTab(page.group),[page.group]);
+  useEffect(()=>{if(page!==secret)setTab(page.group);},[page]);
   useEffect(()=>{
     const burst=event=>{
       if(matchMedia('(prefers-reduced-motion: reduce)').matches||event.button>0)return;
@@ -88,7 +92,7 @@ function App(){
               <span className="url-text" aria-hidden="true"><span className="url-scheme">https://</span><b>vanilla.cafe.cute</b><span key={`${id}-${reloads}`} className="url-path">/{id==='home'?'':id}</span><span className="url-caret"/></span>
               <span className="url-star" aria-hidden="true">★</span>
             </button>
-            <span className="browser-cat" aria-hidden="true">ฅ^•ﻌ•^ฅ</span>
+            <a className="browser-cat" href="#yuri" tabIndex={-1} aria-hidden="true">ฅ^•ﻌ•^ฅ</a>
           </div>
           <nav key={tab} className="bookmark-bar" aria-label={`${tab} chapters`}>
             {pages.filter(x=>x.group===tab).map(x=><a key={x.id} href={`#${x.id}`} aria-current={x.id===id?'page':undefined}><Icon>{x.icon}</Icon>{x.title}</a>)}
@@ -113,15 +117,15 @@ function App(){
             <div className="directory-foot" aria-hidden="true">ฅ^•ﻌ•^ฅ <small>COME BACK SOON</small></div>
           </aside>
           <main id="content" tabIndex={-1} ref={main} className={`chapter chapter-${id}`}>
-            <div className="crumb"><span><Icon>⌂</Icon> {siteName} <Icon>›</Icon> {page.title}</span><span>{String(i+1).padStart(2,'0')} / {pages.length}</span></div>
+            <div className="crumb"><span><Icon>⌂</Icon> {siteName} <Icon>›</Icon> {page.title}</span><span>{i<0?'🔒 SECRET':`${String(i+1).padStart(2,'0')} / ${pages.length}`}</span></div>
             {loading ? <LoadingCard key={id} title={page.title}/> : <>
               <div key={id} className="chapter-body">
                 {id!=='home'&&<header className="chapter-title"><span className="chapter-glyph" aria-hidden="true">{page.icon}</span><div><p lang="ja">{intros[id][0]} <Icon>୨୧</Icon></p><h1 tabIndex={-1}>{page.title}</h1><div>{intros[id][1]}</div></div></header>}
                 <Chapter/>
               </div>
               <nav className="chapter-pager" aria-label="Adjacent chapters">
-                {pages[i-1]?<a href={`#${pages[i-1].id}`}>← {pages[i-1].title}</a>:<span/>}
-                {pages[i+1]?<a href={`#${pages[i+1].id}`}>{pages[i+1].title} →</a>:<a href="#home">Back home ↗</a>}
+                {i<0?<span/>:pages[i-1]?<a href={`#${pages[i-1].id}`}>← {pages[i-1].title}</a>:<span/>}
+                {i>=0&&pages[i+1]?<a href={`#${pages[i+1].id}`}>{pages[i+1].title} →</a>:<a href="#home">Back home ↗</a>}
               </nav>
             </>}
           </main>
@@ -131,7 +135,7 @@ function App(){
           <div><a href={profile.links.GitHub}>GitHub ↗</a><button type="button" onClick={() => { window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); document.querySelector('.brand').focus({preventScroll:true}); }}>↑ Top</button></div>
         </footer>
       </div>
-      <div className="bottom-caption"><span>♡ &nbsp; THANK YOU FOR VISITING</span><span>ฅ(^•ﻌ•^)ฅ</span></div>
+      <div className="bottom-caption"><span>♡ &nbsp; THANK YOU FOR VISITING</span><span>ฅ(^•ﻌ•^)ฅ <a className="secret-heart" href="#yuri" aria-label="A secret page">🌷</a></span></div>
     </div>
     {search&&<ChapterSearch index={searchIndex} onClose={() => setSearch(false)} go={go}/>}
   </>;
