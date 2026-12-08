@@ -35,7 +35,7 @@
 .ref-strip:not(.wide) img { aspect-ratio: 1; object-fit: cover; max-height: 180px; }
 
 /* home */
-.hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 1rem; min-height: 360px; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 1rem; min-height: 360px; overflow: clip; overflow-clip-margin: 2rem; }
 .hero-title { font-size: clamp(3.2rem, 11vw, 6.8rem); font-weight: 900; line-height: .95; margin: .3rem 0 .8rem; outline: none; background: linear-gradient(180deg, #fff 10%, var(--glow) 45%, var(--accent-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 55%, transparent)); }
 .hero-dot { color: var(--accent); -webkit-text-fill-color: var(--accent); animation: blink 1.05s steps(2) infinite; }
 .hero-sub { min-height: 3.2em; color: var(--dim); font-size: 1.05rem; }

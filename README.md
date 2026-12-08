@@ -2,7 +2,7 @@
 
 Vanilla’s personal site, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). It’s a dark-blue terminal sitting at the bottom of the sea: low-poly, dithered 3D fish, moons and stars, a working little shell, and pages about the things I love.
 
-Built with React, Vite, three.js and plain CSS.
+Built with React, Vite and plain CSS. three.js only runs at build time to generate the 3D meshes.
 
 ## Pages
 
@@ -33,7 +33,9 @@ Pages use URL hashes (`#ocean`, `#sky`…), so deep links work on GitHub Pages w
 ## Where things live
 
 - `src/data/site.js`: all text, page list, socials, facts, poems, moodboard groups.
-- `src/three/glyphs.js`: the 3D icons. One shared WebGL renderer draws low-poly models with a Bayer-dither, pixel and glimmer shader into small canvases. Add a model to `models` to get a new glyph.
+- `src/three/glyphs.js`: the 3D icons. A tiny WebGL2 renderer draws low-poly models with a Bayer-dither, pixel and glimmer shader into one atlas, then copies each glyph into its canvas. Add a model to `models` to get a new glyph.
+- `src/three/shapes.js` + `scripts/glyph-geometry.js`: the meshes. At build time three.js turns these into packed vertex data, so it never ships to the browser.
+- `src/utils/perf.js`: the `fx` toggle. Auto switches to lite on slow devices (lower glyph and backdrop frame rate, no blur or glow filters).
 - `src/components/Backdrop.jsx`: the pixel sky-to-sea background (stars, meteors, moon, fish schools, bubbles).
 - `src/components/term.jsx`: panes, typewriter, scramble, meters, reveal/tilt effects, modal and the page palette.
 - `src/sections/`: page content. `sky-math.js` computes the real moon phase and sun signs.
