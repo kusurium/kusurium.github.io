@@ -1,21 +1,30 @@
-import catgirls from '../assets/nekopara-loading.gif';
-import still from '../assets/divider.webp';
-import ribbons from '../assets/cloud-divider.webp';
-import {siteWordmark} from '../data/profile';
+import {useEffect, useState} from 'react';
+import {Glyph} from './Glyph';
+import {reducedMotion} from './term';
 
-export function LoadingCard({ title }) {
-  return (
-    <div className="loading-screen" role="status" aria-live="polite">
-      <div className="loading-card">
-        <img className="loading-ribbons" src={ribbons} alt="" />
-        <p className="site-wordmark" aria-hidden="true">{siteWordmark}</p>
-        <strong>{title === 'Home' ? 'Opening the café…' : `Opening ${title}…`}</strong>
-        <picture>
-          <source srcSet={still} media="(prefers-reduced-motion: reduce)" />
-          <img src={catgirls} width="960" height="197" alt="" />
-        </picture>
-        <div className="loading-paws" aria-hidden="true"><span>🐾</span><span>🤍</span><span>🐾</span></div>
-      </div>
+const steps = page => [
+  `[ ok ] mounting ${page.path}`,
+  '[ ok ] pressurising hull ………… 1.00 atm',
+  '[ ok ] calibrating moonlight',
+  `[ ok ] loading ${page.title.toLowerCase()}`,
+];
+
+export function LoadingCard({page, first}) {
+  const lines = steps(page);
+  const [n, setN] = useState(() => reducedMotion() ? lines.length : 0);
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const per = first ? 190 : 110;
+    const id = setInterval(() => setN(k => Math.min(lines.length, k + 1)), per);
+    return () => clearInterval(id);
+  }, []);
+  return <div className="boot" role="status" aria-live="polite">
+    <span className="sr">Loading {page.title}…</span>
+    <div className="boot-card pane" aria-hidden="true">
+      <div className="boot-head"><Glyph name={first ? 'moon' : page.glyph} size={58}/><div><b>vanilla<span>os</span></b><small>{first ? 'cold boot · v2.0 abyss' : `cd ${page.path}`}</small></div></div>
+      <ul className="boot-log">{lines.slice(0, n).map(l => <li key={l}><span className="ok">{l.slice(0, 6)}</span>{l.slice(6)}</li>)}</ul>
+      <div className="boot-bar"><i style={{'--p': `${(n / lines.length) * 100}%`}}/></div>
+      <div className="boot-fish">{'><>  ><>   ><> '.split('').map((c, i) => <span key={i} style={{'--i': i}}>{c}</span>)}</div>
     </div>
-  );
+  </div>;
 }

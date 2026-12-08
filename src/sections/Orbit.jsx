@@ -13,7 +13,7 @@ export function Orbit() {
     return () => { active = false; cleanup?.(); };
   }, []);
   return <>
-    <div className="paper orbit-dedication">
+    <div className="pane orbit-dedication">
       <img src={avatar} alt="Mei’s Discord profile picture" width="96" height="96" />
       <div><h2 aria-label="Mei">⁺˚⋆｡°✩ 𝙼𝚎𝚒 ✩°｡⋆˚⁺</h2><p>For Mei, my friend from Discord. Of all the places in the universe, I’m glad we found each other here.</p></div>
     </div>

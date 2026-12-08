@@ -1,0 +1,8 @@
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../assets/fonts/jetbrains-800.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Iosevka Term'; src: url('../assets/fonts/iosevka-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Iosevka Term'; src: url('../assets/fonts/iosevka-700.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Code New Roman'; src: url('../assets/fonts/codenewroman-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Code New Roman'; src: url('../assets/fonts/codenewroman-700.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: 'Comic Shanns Mono'; src: url('../assets/fonts/comicshanns-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Comic Shanns Mono'; src: url('../assets/fonts/comicshanns-700.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }

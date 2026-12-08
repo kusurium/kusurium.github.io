@@ -1,6 +1,21 @@
-# Vanilla ♡
+# vanillaos ✦ ~
 
-A Nekopara-inspired personal web café for Vanilla, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). The site is built with React, Vite, and CSS. Its 20 chapters include a character archive, sketch gallery, digital bedroom, interactive café, and local-only guestbook.
+Vanilla’s personal site, live at [vanilla-phu.github.io](https://vanilla-phu.github.io/). It’s a dark-blue terminal sitting at the bottom of the sea: low-poly, dithered 3D fish, moons and stars, a working little shell, and pages about the things I love.
+
+Built with React, Vite, three.js and plain CSS.
+
+## Pages
+
+| group | pages |
+| --- | --- |
+| `boot/` | Home (neofetch, clock, moon phase, fortune) · Whoami · Terminal |
+| `likes/` | Likes (coding, UI design, gaming, caffeine, sweets) · Games (FPS, sandbox, drawing) · Hobbies |
+| `worlds/` | Ocean (depth dive, aquarium) · Sky (moonwatch, orrery, astrology) · Gallery (my drawings + moodboard) |
+| `friends/` | Links · Mei’s Orbit · Guestbook |
+
+There’s also a hidden page. Have fun looking.
+
+Press <kbd>Ctrl</kbd> <kbd>K</kbd> anywhere to jump between pages. The status bar switches between the four bundled terminal fonts and three colour themes.
 
 ## Develop and build
 
@@ -13,22 +28,23 @@ npm run build
 npm run preview
 ```
 
-Vite emits `dist/`. Chapter links use URL hashes, so deep links work without server-side routing. The relative Vite base works on root and project Pages URLs. `public/404.html` is the standalone missing-page screen.
+Pages use URL hashes (`#ocean`, `#sky`…), so deep links work on GitHub Pages without server routing. Old hash links from earlier designs are redirected via `legacy` in `src/data/site.js`.
 
-## GitHub Pages deployment
+## Where things live
 
-The `vanilla-phu/vanilla-phu.github.io` repository publishes from GitHub Actions. Pushes to `main` run `.github/workflows/pages.yml`; you can also run **Deploy Vanilla** manually from the Actions tab.
+- `src/data/site.js`: all text, page list, socials, facts, poems, moodboard groups.
+- `src/three/glyphs.js`: the 3D icons. One shared WebGL renderer draws low-poly models with a Bayer-dither, pixel and glimmer shader into small canvases. Add a model to `models` to get a new glyph.
+- `src/components/Backdrop.jsx`: the pixel sky-to-sea background (stars, meteors, moon, fish schools, bubbles).
+- `src/components/term.jsx`: panes, typewriter, scramble, meters, reveal/tilt effects, modal and the page palette.
+- `src/sections/`: page content. `sky-math.js` computes the real moon phase and sun signs.
+- `src/styles/`: `base.css` (tokens, layout, chrome), `pages.css` and `worlds.css` (page styles).
+- `src/assets/ref/`: moodboard references saved from around the internet. They belong to their original artists; only the four drawings in `src/assets/art-*.webp` are mine.
+- `src/assets/fonts/`: Latin subsets of JetBrains Mono, Iosevka Term, Code New Roman and Comic Shanns Mono, all under the SIL Open Font License (licences included).
 
-The workflow builds the static artifact from the lockfile; it needs no API keys. For rollback, restore the original site commit on a branch and point Pages back at that branch’s `/docs`, or revert the redesign and restore the original Pages setting.
+All animation respects `prefers-reduced-motion`: the backdrop and 3D icons render a single still frame, and transitions are turned off.
 
-## Personalize
+The guestbook is stored only in the visitor’s own browser and is never sent anywhere.
 
-- `src/data/profile.js`: identity, social links, status widgets, archive records, art, project ideas, music, café menu, and opted-in friends. Unknown personal information was intentionally left unclaimed. Set `profile.status` to update the homepage; add records to `music.tracks` with `title` and an optional playable `src` URL.
-- `src/assets`: optimized WebP images. Replace asset files and update imports, descriptions, and credits together. The Vanilla portrait, dessert images, watercolor dividers, and animated Nekopara loading GIF came from the supplied references; the four sketch images were carried forward from the old site. This is an unofficial fan site. Nekopara and its characters belong to NEKO WORKs and their respective rights holders. The scrapbook and decorative lettering were inspired by the supplied xiushoppe and juminocore references.
-- `src/styles`: color tokens and layout. The two CSS files separate shared framing from chapter-specific treatments. Typography uses Google Fonts with local fallbacks.
-- `src/sections`: chapter layouts and interactive features. Public navigation metadata lives in `groups` in `src/data/profile.js`.
-- Visitor guestbook entries and listening notes are stored only in that visitor’s browser. Café notes/orders are temporary. Nothing is shared publicly or sent to the site owner.
+## Deploy
 
-## Previous design backup
-
-The redesign is based on `33378eb` (the original published layout). The local backup includes a Git bundle of the original repository and a separate tracked-file archive. Restore the bundle with `git clone /path/to/repository.bundle recovered-site`, or extract `previous-design.tar.gz` into a new empty directory to retrieve the old `docs/` site.
+Pushes to `main` run `.github/workflows/pages.yml` (**Deploy Vanilla**), which builds `dist/` and publishes it to GitHub Pages. The previous café design is kept on the `vanilla-cafe-backup` branch.

@@ -1,32 +1,72 @@
-import {Icon} from '../components/ui';
-import {profile, interests, labels, siteName, siteWordmark} from '../data/profile';
-import vanilla from '../assets/vanilla-sticker.webp';
-import ribbon from '../assets/ribbon-divider.webp';
-import pudding from '../assets/pudding.webp';
-import macaron from '../assets/macaron.webp';
-import cheesecake from '../assets/cheesecake.webp';
+import {useEffect, useState} from 'react';
+import {Glyph} from '../components/Glyph';
+import {Pane, Prompt, Reveal, Scramble, Tilt, Typer} from '../components/term';
+import {fetch as fetchRows, fortunes, pages, portraitImage, ticker, whoami} from '../data/site';
+import {moonPhase} from './sky-math';
 
-const shortcuts=[['about','𝘢bout me','🐈','pink'],['anime','character 𝘣ook','🍫','blue'],['cafe','𝘴weet menu','🍯','gold'],['guestbook','paw 𝘮ail','💌','green']];
-export function Home(){
-  const {status}=profile;
+function Clock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const id = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(id); }, []);
+  return <time className="clock" dateTime={now.toISOString()}>{now.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'})}</time>;
+}
+
+export function Home({go}) {
+  const phase = moonPhase(new Date());
+  const [fortune, setFortune] = useState(() => fortunes[(Math.random() * fortunes.length) | 0]);
   return <>
-    <div className="home-hero">
-      <figure className="vanilla-portrait"><img src={profile.portrait} width="736" height="753" alt="Vanilla, with silver hair, blue eyes and matching ribbons"/><figcaption><Icon>🍦</Icon> {profile.name} <Icon>🍪</Icon></figcaption></figure>
-      <div className="hero-copy"><p className="issue">୨୧ THE LITTLE WEB CAFÉ</p><h1 className="site-wordmark" tabIndex={-1} aria-label={siteName}>{siteWordmark}</h1><p className="hero-intro">Art, code & a spoonful of honey.</p><p className="japanese" lang="ja">いらっしゃいませ！</p></div>
-      <img className="vanilla-sticker" src={vanilla} alt="" width="400" height="379"/>
-    </div>
-    <div className="scrap-strip" aria-hidden="true"/>
+    <section className="hero">
+      <div className="hero-copy">
+        <Prompt>./hello --from-the-deep</Prompt>
+        <h1 tabIndex={-1} className="hero-title"><Scramble text="Vanilla"/><span className="hero-dot">.</span></h1>
+        <p className="hero-sub"><Typer text={`${whoami.role}. 19. taken. powered by caffeine and moonlight.`} speed={24} delay={350}/></p>
+        <div className="hero-actions">
+          <a className="btn primary" href="#about" onClick={e => { e.preventDefault(); go('about'); }}>❯ whoami</a>
+          <a className="btn" href="#terminal" onClick={e => { e.preventDefault(); go('terminal'); }}>open tty</a>
+          <a className="btn ghost" href="#links" onClick={e => { e.preventDefault(); go('links'); }}>find me ↗</a>
+        </div>
+      </div>
+      <div className="hero-orbit" aria-hidden="true">
+        <div className="orbit-ring r1"><span><Glyph name="star" size={34}/></span></div>
+        <div className="orbit-ring r2"><span><Glyph name="neptune" size={54}/></span></div>
+        <div className="orbit-ring r3"><span><Glyph name="fish" size={40}/></span></div>
+        <Glyph name="moon" size={176} res={120} spin={.25} className="hero-moon"/>
+      </div>
+    </section>
+
+    <div className="marquee" aria-label="Status ticker"><div className="marquee-track">{[...ticker, ...ticker].map((t, i) => <span key={i} aria-hidden={i >= ticker.length || undefined}>✦ {t}</span>)}</div></div>
+
     <div className="home-grid">
-       <article className="welcome-note"><p className="eyebrow">01 / A NOTE FROM THE COUNTER</p><h2>about me <Icon>♡</Icon></h2><p>{profile.intro}</p><p>Pick a tab to browse my drawings, meet some favorite characters, or order something sweet.</p><a className="text-link" href="#personality">Open my character sheet <Icon>↗</Icon></a></article>
-       <aside className="jump"><p className="eyebrow">୨୧ QUICK MENU ୨୧</p>{shortcuts.map(([id,label,icon,color])=><a key={id} className={`shortcut ${color}`} href={`#${id}`} aria-label={{about:'About me',anime:'Character book',cafe:'Sweet menu',guestbook:'Paw mail'}[id]}><Icon>{icon}</Icon>{label}<Icon>›</Icon></a>)}</aside>
+      <Reveal className="span-2"><Pane title="neofetch" glyph="moon" meta="vanilla@abyss" className="neofetch">
+        <Tilt className="nf-art"><img src={portraitImage} alt="Vanilla’s profile picture: a girl with pale hair, blue eyes and blue ribbons" width="220" height="220"/><span className="scan" aria-hidden="true"/></Tilt>
+        <dl className="nf-rows">
+          <dt className="nf-head">vanilla<span>@</span>abyss</dt><dd className="sr">profile</dd>
+          {fetchRows.map(([k, v], i) => <div key={k} style={{'--i': i}}><dt>{k}</dt><dd>{v}</dd></div>)}
+          <div className="nf-swatches" aria-hidden="true">{Array.from({length: 8}, (_, i) => <i key={i} style={{'--i': i}}/>)}</div>
+        </dl>
+      </Pane></Reveal>
+
+      <Reveal delay={80}><Pane title="clock" glyph="sun" className="mini">
+        <Clock/>
+        <p className="dim">local time on your side of the ocean</p>
+        <div className="moon-mini"><span className="phase-emoji" aria-hidden="true">{phase.emoji}</span><div><b>{phase.name}</b><small>{Math.round(phase.illum * 100)}% lit · day {phase.age.toFixed(1)}</small></div></div>
+      </Pane></Reveal>
+
+      <Reveal delay={140}><Pane title="fortune" glyph="star" className="mini fortune">
+        <p key={fortune} className="fortune-text">“{fortune}”</p>
+        <button type="button" className="btn small" onClick={() => setFortune(f => { let n; do n = fortunes[(Math.random() * fortunes.length) | 0]; while (n === f); return n; })}>↻ another</button>
+      </Pane></Reveal>
     </div>
-     <div className="ribbon-art"><img src={ribbon} alt="" loading="lazy"/></div>
-     <div className="subheading"><p className="eyebrow">˚₊‧ FRESH FROM THE COUNTER 🍯</p><h2>Vanilla’s pastry case</h2></div>
-     <div className="pastry-case">{[[pudding,'Vanilla pudding','🍮'],[macaron,'Vanilla macaron','୨୧'],[cheesecake,'Cloud cheesecake','♡']].map(([image,title,icon])=><a href="#cafe" key={title}><img src={image} alt="" loading="lazy"/><strong>{title}</strong><Icon>{icon}</Icon></a>)}</div>
-     <div className="divider-art"><img src={profile.divider} width="1280" height="263" alt="" loading="lazy"/></div>
-    <div className="status-board"><article><Icon>♡</Icon><h3>Mood</h3><p>{status.mood||'No mood posted'}</p></article><article><Icon>♫</Icon><h3>Listening</h3><p>{status.listening||'No track posted'}</p></article><article><Icon>♟</Icon><h3>Playing</h3><p>{status.playing||'No game posted'}</p></article><article><Icon>♡</Icon><h3>Guestbook</h3><a href="#guestbook">Leave a paw print ↗</a></article></div>
-    <div className="subheading"><p className="eyebrow">CHOOSE YOUR NEXT STOP</p><h2>Little things to explore</h2></div><InterestTiles items={interests.slice(0,3)}/>
-    <div className="label-ribbon" aria-hidden="true">{labels.slice(0,4).map(x=><span key={x}>{x}</span>)}</div>
+
+    <Reveal><h2 className="section-label"><span>ls -la ~</span></h2></Reveal>
+    <div className="ls-grid">
+      {pages.filter(p => p.id !== 'home').map((p, i) => <Reveal key={p.id} delay={i * 45}>
+        <Tilt as="a" className="ls-card" href={`#${p.id}`} onClick={e => { e.preventDefault(); go(p.id); }}>
+          <Glyph name={p.glyph} size={64}/>
+          <span className="ls-perm" aria-hidden="true">drwxr-xr-x</span>
+          <b>{p.path.replace('~/', '')}/</b>
+          <small>{p.blurb}</small>
+        </Tilt>
+      </Reveal>)}
+    </div>
   </>;
 }
-export function InterestTiles({items=interests}){return <div className="tile-grid">{items.map(([id,icon,title,text])=><a className="interest-tile" key={id} href={`#${id}`}><span aria-hidden="true">{icon}</span><h3>{title}</h3><p>{text}</p><small>Visit shelf ↗</small></a>)}</div>}
